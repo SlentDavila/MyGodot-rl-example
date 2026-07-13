@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://fo0ffdv1trgw"]
+
+[ext_resource type="Script" uid="uid://cqdhiwvf5sum4" path="res://scene/buff/buff_rapid.gd" id="1_boq41"]
+
+[node name="BuffRapid" type="Node2D" unique_id=1357748115]
+script = ExtResource("1_boq41")
+
+[node name="LifeTimer" type="Timer" parent="." unique_id=1415900174]
+one_shot = true

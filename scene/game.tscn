@@ -1,0 +1,219 @@
+[gd_scene format=4 uid="uid://eljjw2hqgnoi"]
+
+[ext_resource type="Texture2D" uid="uid://3m8u57pbjf7n" path="res://resources/texture/瓦片.png" id="1_5kiuu"]
+[ext_resource type="Script" uid="uid://dgqja58con2ij" path="res://scene/game.gd" id="1_xwcet"]
+[ext_resource type="Texture2D" uid="uid://d4lsn83qtr3k5" path="res://resources/texture/动态瓦片.png" id="2_dbls1"]
+[ext_resource type="Script" uid="uid://1ypwb2f6ld8w" path="res://scene/local_event_bus.gd" id="2_yq8tf"]
+[ext_resource type="PackedScene" uid="uid://ot64gxorjqbr" path="res://scene/player.tscn" id="3_33cqm"]
+[ext_resource type="Texture2D" uid="uid://ngfcj2kk61e2" path="res://resources/texture/道具ui.png" id="5_xlg7c"]
+[ext_resource type="FontFile" uid="uid://crcuimb1tqsle" path="res://resources/font/IPix.ttf" id="6_qpk70"]
+[ext_resource type="AudioStream" uid="uid://bp0fls8e5esj8" path="res://resources/audio/1-29 Journey of the Prairie King (Final Boss & Ending).mp3" id="7_17rxn"]
+[ext_resource type="AudioStream" uid="uid://6ysbox28w82w" path="res://resources/audio/Cowboy_Secret.wav" id="7_ll5lq"]
+[ext_resource type="AudioStream" uid="uid://ckxjjnpge86ct" path="res://resources/audio/cowboy_dead.wav" id="8_17rxn"]
+[ext_resource type="Script" uid="uid://741shiho4ky8" path="res://addons/godot_rl_agents/sync.gd" id="11_ym5sv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dbls1"]
+texture = ExtResource("1_5kiuu")
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_33cqm"]
+texture = ExtResource("2_dbls1")
+0:2/animation_speed = 4.0
+0:2/animation_mode = 1
+0:2/animation_frame_0/duration = 1.0
+0:2/animation_frame_1/duration = 1.0
+0:2/animation_frame_2/duration = 1.0
+0:2/animation_frame_3/duration = 1.0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:3/animation_speed = 4.0
+0:3/animation_mode = 1
+0:3/animation_frame_0/duration = 1.0
+0:3/animation_frame_1/duration = 1.0
+0:3/animation_frame_2/duration = 1.0
+0:3/animation_frame_3/duration = 1.0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/animation_speed = 4.0
+0:4/animation_mode = 1
+0:4/animation_frame_0/duration = 1.0
+0:4/animation_frame_1/duration = 1.0
+0:4/animation_frame_2/duration = 1.0
+0:4/animation_frame_3/duration = 1.0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:5/animation_speed = 4.0
+0:5/animation_frame_0/duration = 1.0
+0:5/animation_frame_1/duration = 1.0
+0:5/animation_frame_2/duration = 1.0
+0:5/animation_frame_3/duration = 1.0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_iyrbm"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_dbls1")
+sources/1 = SubResource("TileSetAtlasSource_33cqm")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xwcet"]
+texture = ExtResource("2_dbls1")
+texture_region_size = Vector2i(16, 32)
+0:0/animation_speed = 4.0
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_pq0j7"]
+sources/0 = SubResource("TileSetAtlasSource_xwcet")
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_46xgb"]
+b = Vector2(256, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_iyrbm"]
+a = Vector2(0, 256)
+b = Vector2(256, 256)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_fk7iv"]
+b = Vector2(0, 256)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_b61te"]
+a = Vector2(256, 0)
+b = Vector2(256, 256)
+
+[node name="Game" type="Node2D" unique_id=1840891560]
+script = ExtResource("1_xwcet")
+
+[node name="LocalEventBus" type="Node" parent="." unique_id=464430497]
+unique_name_in_owner = true
+script = ExtResource("2_yq8tf")
+metadata/_custom_type_script = "uid://1ypwb2f6ld8w"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=367464190]
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAAAAAEAAAAAAAIAAAAAAAYAAAAAAAEAAAAAAAoAAQAAAAIAAAAAAAsAAQAAAAIAAAAAAAwAAAADAAIAAAAAAA0AAAADAAMAAAAAAA4AAQAAAAIAAAAAAA8AAQAAAAIAAAABAAAAAAACAAAAAAABAAEAAAABAAAAAAABAAIAAAACAAMAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAABAA0AAQAAAAIAAAABAA4AAQAAAAMAAAABAA8AAQAAAAIAAAACAAAAAAAAAAIAAAACAAEAAAABAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAACAAMAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAACAA0AAAAAAAAAAAACAA4AAAACAAMAAAACAA8AAQAAAAIAAAADAAAAAAAAAAIAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAACAAMAAAADAAUAAAAAAAAAAAADAAYAAAACAAEAAAADAAcAAAACAAEAAAADAAgAAAACAAEAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAADAA4AAAAAAAAAAAADAA8AAQAAAAIAAAAEAAAAAAACAAMAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAACAAEAAAAEAA0AAAAAAAAAAAAEAA4AAAAAAAAAAAAEAA8AAQAAAAIAAAAFAAAAAAACAAMAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAACAAEAAAAFAA0AAAAAAAAAAAAFAA4AAAAAAAAAAAAFAA8AAQAAAAIAAAAGAAAAAAACAAMAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAGAA0AAAAAAAAAAAAGAA4AAAAAAAAAAAAGAA8AAQAAAAIAAAAHAAAAAAACAAMAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAcAAAACAAMAAAAHAAgAAAACAAMAAAAHAAkAAAAAAAAAAAAHAA0AAAAAAAAAAAAHAA4AAAAAAAAAAAAHAA8AAQAAAAIAAAAIAAAAAAACAAMAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAcAAAACAAMAAAAIAAgAAAACAAMAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAIAA0AAAAAAAAAAAAIAA4AAAAAAAAAAAAJAAAAAAACAAMAAAAJAAEAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAYAAAACAAIAAAAJAAcAAAABAAEAAAAJAAgAAAABAAEAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAJAAwAAAAAAAAAAAAJAA0AAAAAAAAAAAAJAA4AAAAAAAAAAAAKAAAAAAACAAMAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAACAAIAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAwAAAAAAAAAAAAKAA0AAAAAAAAAAAAKAA4AAAAAAAAAAAALAAAAAAACAAMAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAwAAAACAAMAAAALAA0AAAAAAAAAAAALAA4AAAAAAAAAAAAMAAAAAAACAAMAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAACAAMAAAAMAA0AAAAAAAAAAAAMAA4AAAAAAAAAAAAMAA8AAQAAAAUAAAANAAAAAAACAAMAAAANAAEAAAACAAMAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAANAA4AAAACAAMAAAANAA8AAQAAAAIAAAAOAAAAAAACAAMAAAAOAAEAAAACAAMAAAAOAAIAAQAAAAUAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAACAAMAAAAOAA4AAAACAAMAAAAOAA8AAQAAAAIAAAAPAAAAAAADAAIAAAAPAAEAAAADAAMAAAAPAAIAAAADAAIAAAAPAAMAAAADAAMAAAAPAAQAAAADAAIAAAAPAAUAAAADAAMAAAAPAAYAAQAAAAIAAAAPAAoAAQAAAAQAAAAPAAsAAQAAAAQAAAAPAAwAAQAAAAMAAAAPAA0AAQAAAAIAAAAPAA4AAQAAAAIAAAAPAA8AAQAAAAIAAAAJAA8AAAAAAAAAAAAKAA8AAQAAAAIAAAAEAAkAAAABAAEAAAAFAAkAAAABAAEAAAAGAAkAAAABAAIAAAAGAAoAAAABAAIAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAwAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAoAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAIAA8AAAAAAAAAAAALAA8AAQAAAAUAAAAAAAcAAAACAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAPAAcAAAACAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAAAAIAAQAAAAIAAAAAAAMAAQAAAAIAAAAAAAQAAQAAAAIAAAAAAAUAAQAAAAIAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_iyrbm")
+
+[node name="OverlayTilemapLayer" type="TileMapLayer" parent="." unique_id=1075415667]
+position = Vector2(-32, -160)
+tile_map_data = PackedByteArray("AAACABIAAAAAAAAAAAACABMAAAAAAAAAAAARABIAAAAAAAAAAAARABMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_pq0j7")
+
+[node name="Player" parent="." unique_id=625440894 instance=ExtResource("3_33cqm")]
+position = Vector2(127, 83)
+
+[node name="EnemyContainer" type="Node2D" parent="." unique_id=1837787390]
+
+[node name="EnemySpawnPoint" type="Node2D" parent="." unique_id=1426722649]
+
+[node name="SpawnLeft" type="Marker2D" parent="EnemySpawnPoint" unique_id=2113612488]
+position = Vector2(8, 128)
+
+[node name="SpawnRight" type="Marker2D" parent="EnemySpawnPoint" unique_id=1202084034]
+position = Vector2(248, 128)
+
+[node name="SpawnBottom" type="Marker2D" parent="EnemySpawnPoint" unique_id=289554602]
+position = Vector2(144, 248)
+
+[node name="EnemySpawnTimer" type="Timer" parent="." unique_id=927909598]
+
+[node name="WorldBounds" type="Node2D" parent="." unique_id=1868392395]
+
+[node name="TopBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1998578925]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/TopBoundary" unique_id=7292071]
+shape = SubResource("SegmentShape2D_46xgb")
+debug_color = Color(0, 0.5323121, 0.9846987, 0.41960785)
+
+[node name="BottomBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1333601076]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/BottomBoundary" unique_id=697626549]
+shape = SubResource("SegmentShape2D_iyrbm")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1795247833]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/LeftBoundary" unique_id=1864346843]
+shape = SubResource("SegmentShape2D_fk7iv")
+
+[node name="RightBoundary" type="StaticBody2D" parent="WorldBounds" unique_id=1267822498]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/RightBoundary" unique_id=160103858]
+shape = SubResource("SegmentShape2D_b61te")
+
+[node name="HUDLayer" type="Node2D" parent="." unique_id=223404013]
+
+[node name="LifeIcon" type="Sprite2D" parent="HUDLayer" unique_id=1812478173]
+position = Vector2(-67, -16)
+texture = ExtResource("5_xlg7c")
+region_enabled = true
+region_rect = Rect2(0, 18, 16, 11)
+
+[node name="LifeCountLabel" type="Label" parent="HUDLayer" unique_id=1775681268]
+offset_left = -55.0
+offset_top = -25.0
+offset_right = -15.0
+offset_bottom = -2.0
+theme_override_fonts/font = ExtResource("6_qpk70")
+text = "x5"
+
+[node name="TimeIcon" type="Sprite2D" parent="HUDLayer" unique_id=1233455064]
+position = Vector2(5, -16)
+texture = ExtResource("5_xlg7c")
+region_enabled = true
+region_rect = Rect2(3, 2, 11, 13)
+
+[node name="TimeBar" type="Sprite2D" parent="HUDLayer" unique_id=779667660]
+position = Vector2(35, -15)
+texture = ExtResource("5_xlg7c")
+region_enabled = true
+region_rect = Rect2(16, 6, 48, 7)
+
+[node name="ResultDialog" type="AcceptDialog" parent="." unique_id=563383062]
+process_mode = 2
+oversampling_override = 1.0
+title = "游戏结束"
+position = Vector2i(0, 36)
+size = Vector2i(200, 100)
+unresizable = true
+ok_button_text = "好了"
+
+[node name="AudioContainer" type="Node" parent="." unique_id=827898031]
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="AudioContainer" unique_id=2108987840]
+stream = ExtResource("7_17rxn")
+
+[node name="ResultWinSfxPlayer" type="AudioStreamPlayer" parent="AudioContainer" unique_id=1902958713]
+process_mode = 2
+stream = ExtResource("7_ll5lq")
+
+[node name="ResultLoseSfxPlayer" type="AudioStreamPlayer" parent="AudioContainer" unique_id=1286341384]
+process_mode = 2
+stream = ExtResource("8_17rxn")
+
+[node name="Sync" type="Node" parent="." unique_id=80685921]
+script = ExtResource("11_ym5sv")
+control_mode = 2
+onnx_model_path = "outnn.onnx"
+metadata/_custom_type_script = "uid://741shiho4ky8"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1551578241]
+offset = Vector2(128, 128)
+zoom = Vector2(2, 2)

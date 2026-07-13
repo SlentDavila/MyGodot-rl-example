@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyConfig" format=3 uid="uid://cxx2rideu73go"]
+
+[ext_resource type="Script" uid="uid://x7vp2ucufboa" path="res://resources/config/pick_up_config.gd" id="1_amqea"]
+[ext_resource type="SpriteFrames" uid="uid://ds77om8020o0v" path="res://resources/animation/enemy_boomer.tres" id="1_tn3ht"]
+[ext_resource type="Resource" uid="uid://bsyfo1wt826qa" path="res://resources/config/pick_up_speed.tres" id="2_tn3ht"]
+[ext_resource type="Resource" uid="uid://825j3hyuwe1x" path="res://resources/config/pick_up_rapid.tres" id="3_tdy5g"]
+[ext_resource type="Resource" uid="uid://blj8a5w3e7x1o" path="res://resources/config/pick_up_spiral.tres" id="4_p633t"]
+[ext_resource type="Script" uid="uid://ck87radmyqx14" path="res://resources/config/enemy_config.gd" id="5_fhqch"]
+
+[resource]
+script = ExtResource("5_fhqch")
+enemy_type = 3
+display_name = "自爆敌人"
+max_health = 2
+move_speed = 15.0
+enemy_frames = ExtResource("1_tn3ht")
+explode_on_death = true
+explosion_damage = 2
+explosion_radius = 30.0
+pickup_drop_chance = 0.8
+metadata/_custom_type_script = "uid://ck87radmyqx14"

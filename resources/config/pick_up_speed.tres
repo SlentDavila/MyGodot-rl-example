@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PickupConfig" format=3 uid="uid://bsyfo1wt826qa"]
+
+[ext_resource type="Texture2D" uid="uid://0gvronkt0wba" path="res://resources/atlas/pick_up_speed.tres" id="1_2joks"]
+[ext_resource type="Script" uid="uid://x7vp2ucufboa" path="res://resources/config/pick_up_config.gd" id="1_jfjuv"]
+[ext_resource type="PackedScene" uid="uid://kya6p7fodvum" path="res://scene/buff/buff_speed.tscn" id="1_k0n4q"]
+
+[resource]
+script = ExtResource("1_jfjuv")
+drop_weight = 2.0
+icon_texture = ExtResource("1_2joks")
+move_speed_mulitplier = 1.5
+buff_scene = ExtResource("1_k0n4q")
+metadata/_custom_type_script = "uid://x7vp2ucufboa"

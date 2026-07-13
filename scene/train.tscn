@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c6pnwj0y8754g"]
+
+[ext_resource type="PackedScene" uid="uid://eljjw2hqgnoi" path="res://scene/game.tscn" id="1_huuoy"]
+[ext_resource type="Script" uid="uid://741shiho4ky8" path="res://addons/godot_rl_agents/sync.gd" id="2_5w6o6"]
+
+[node name="Train" type="Node2D" unique_id=171489446]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=910980979]
+position = Vector2(565, 279)
+rotation = -1.3089969
+offset = Vector2(3.32, -29.08)
+
+[node name="Game" parent="." unique_id=1840891560 instance=ExtResource("1_huuoy")]
+position = Vector2(6, -341)
+
+[node name="Game2" parent="." unique_id=318194403 instance=ExtResource("1_huuoy")]
+position = Vector2(296, -334)
+
+[node name="Game3" parent="." unique_id=1544774792 instance=ExtResource("1_huuoy")]
+position = Vector2(597, -331)
+
+[node name="Game4" parent="." unique_id=1429274651 instance=ExtResource("1_huuoy")]
+position = Vector2(893, -322)
+
+[node name="Game5" parent="." unique_id=555323673 instance=ExtResource("1_huuoy")]
+position = Vector2(7, -46)
+
+[node name="Game6" parent="." unique_id=103451753 instance=ExtResource("1_huuoy")]
+position = Vector2(314, -36)
+
+[node name="Game7" parent="." unique_id=404504559 instance=ExtResource("1_huuoy")]
+position = Vector2(597, -33)
+
+[node name="Game8" parent="." unique_id=1200814348 instance=ExtResource("1_huuoy")]
+position = Vector2(889, -27)
+
+[node name="Game9" parent="." unique_id=1519670418 instance=ExtResource("1_huuoy")]
+position = Vector2(0, 253)
+
+[node name="Game10" parent="." unique_id=1820594989 instance=ExtResource("1_huuoy")]
+position = Vector2(318, 251)
+
+[node name="Game11" parent="." unique_id=495264973 instance=ExtResource("1_huuoy")]
+position = Vector2(601, 248)
+
+[node name="Game12" parent="." unique_id=1003097831 instance=ExtResource("1_huuoy")]
+position = Vector2(894, 254)
+
+[node name="Game13" parent="." unique_id=976863114 instance=ExtResource("1_huuoy")]
+position = Vector2(-5, 562)
+
+[node name="Game14" parent="." unique_id=1203799671 instance=ExtResource("1_huuoy")]
+position = Vector2(309, 562)
+
+[node name="Game15" parent="." unique_id=1984552635 instance=ExtResource("1_huuoy")]
+position = Vector2(604, 565)
+
+[node name="Game16" parent="." unique_id=392294917 instance=ExtResource("1_huuoy")]
+position = Vector2(902, 565)
+
+[node name="Sync" type="Node" parent="." unique_id=1296404040]
+script = ExtResource("2_5w6o6")
+speed_up = 2.0
+metadata/_custom_type_script = "uid://741shiho4ky8"

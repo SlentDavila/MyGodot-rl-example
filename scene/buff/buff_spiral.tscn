@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c3c5hdlm7uhmx"]
+
+[ext_resource type="Script" uid="uid://b7su4mf5yvkcv" path="res://scene/buff/buff_spiral.gd" id="1_72dkr"]
+
+[node name="BuffSpiral" type="Node2D" unique_id=1528595768]
+script = ExtResource("1_72dkr")
+
+[node name="LifeTimer" type="Timer" parent="." unique_id=1014443346]
+
+[node name="ShootingTimer" type="Timer" parent="." unique_id=593716233]

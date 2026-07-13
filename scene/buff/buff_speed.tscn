@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://kya6p7fodvum"]
+
+[ext_resource type="Script" uid="uid://bf8jmwaxmte35" path="res://scene/buff/buff_speed.gd" id="1_3lm5y"]
+
+[node name="BuffSpeed" type="Node2D" unique_id=614810982]
+script = ExtResource("1_3lm5y")
+
+[node name="LifeTimer" type="Timer" parent="." unique_id=1920062859]

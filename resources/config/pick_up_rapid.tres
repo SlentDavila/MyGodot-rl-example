@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PickupConfig" format=3 uid="uid://825j3hyuwe1x"]
+
+[ext_resource type="Texture2D" uid="uid://dposqwypd28lh" path="res://resources/atlas/pick_up_rapid.tres" id="1_0c3a0"]
+[ext_resource type="Script" uid="uid://x7vp2ucufboa" path="res://resources/config/pick_up_config.gd" id="1_h6n0a"]
+[ext_resource type="PackedScene" uid="uid://fo0ffdv1trgw" path="res://scene/buff/buff_rapid.tscn" id="1_lk5ja"]
+
+[resource]
+script = ExtResource("1_h6n0a")
+pickup_type = 1
+display_name = "射速道具"
+drop_weight = 2.0
+icon_texture = ExtResource("1_0c3a0")
+fire_rate_multiplier = 2.0
+buff_scene = ExtResource("1_lk5ja")
+metadata/_custom_type_script = "uid://x7vp2ucufboa"

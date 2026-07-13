@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PickupConfig" format=3 uid="uid://blj8a5w3e7x1o"]
+
+[ext_resource type="PackedScene" uid="uid://c3c5hdlm7uhmx" path="res://scene/buff/buff_spiral.tscn" id="1_fvu13"]
+[ext_resource type="Texture2D" uid="uid://b7eg71wop3onl" path="res://resources/atlas/pick_up_spiral.tres" id="1_jhyol"]
+[ext_resource type="Script" uid="uid://x7vp2ucufboa" path="res://resources/config/pick_up_config.gd" id="1_v2r6e"]
+
+[resource]
+script = ExtResource("1_v2r6e")
+pickup_type = 2
+display_name = "强化道具"
+icon_texture = ExtResource("1_jhyol")
+fire_rate_multiplier = 20.0
+player_form_mode = 1
+shoot_pattern = 1
+buff_scene = ExtResource("1_fvu13")
+metadata/_custom_type_script = "uid://x7vp2ucufboa"
